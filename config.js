@@ -7,10 +7,10 @@ window.SURPRISE_CONFIG = {
   // Openingsdialoog: [wie, tekst, seconden]. Wordt rustig na elkaar afgespeeld,
   // en is opnieuw af te spelen met de knop "Herhaal".
   intro: [
-    ["sint", "Ho ho ho! Daar ben je dan, Lars.", 3.5],
+    ["sint", "Dag Lars. Daar ben ik dan. Ben je braaf geweest dit jaar?", 4.5],
     ["lars", "Huh? Sinterklaas? In mijn browser?", 3.0],
-    ["sint", "Ik heb in mijn grote boek gelezen... dat jij denkt dat je alles kan.", 4.5],
-    ["sint", "GTA, Fortnite, rappen... en dan ook nog fan van Ye!", 4.5],
+    ["sint", "Dat heb ik in mijn grote boek gelezen. Je leest meer van het scherm dan van papier... Ik lees ook dat je denkt dat je alles altijd beter weet.", 8.5],
+    ["sint", "GTA, Fortnite, rappen, de opvoeding van Anouk... en dan ook nog fan van Ye!", 5.5],
     ["lars", "Ye is de GOAT, Sint.", 3.0],
     ["sint", "Dat zullen we nog wel eens zien. Ik heb 5 opdrachten voor je.", 4.5],
     ["sint", "Haal je ze alle 5, dan geeft de Sint toe dat jij de beste bent.", 4.5],
@@ -21,15 +21,15 @@ window.SURPRISE_CONFIG = {
   // Wat Sint en Lars zeggen als een opdracht opent (ook te herhalen)
   levelIntro: {
     1: [["sint", "GTA ken jij als je broekzak? Bewijzen maar!", 4.0],
-        ["lars", "GTA 5? Dat speel ik al sinds dag 1!", 3.5]],
-    2: [["sint", "Rap battle! Jij en ik, allebei een disrap.", 3.5],
+        ["lars", "GTA 5? Dat is zo 2013!", 3.0]],
+    2: [["sint", "Rap battle! Jij en ik, allebei maken we een disrap.", 4.0],
         ["lars", "Rappen? Oké... Ye, kijk en leer!", 3.0]],
     3: [["sint", "Piet snapt helemaal niks van jouw studie.", 3.5],
-        ["sint", "Leg het hem uit, Lars. Langzaam. Het is Piet.", 3.5],
+        ["sint", "Leg het hem uit, Lars... En laaaangzaaaaaam. Het is een Boomer Piet.", 5.0],
         ["lars", "Technische Bedrijfskunde? Makkie... denk ik.", 3.0]],
     4: [["sint", "Zoek het briefje. Het ligt ergens waar jij nooit kijkt...", 4.5],
         ["lars", "Waar ik nooit kijk? Dat is overal.", 3.0]],
-    5: [["sint", "Laatste kans! Fortnite is jouw wereld. Bewijzen!", 4.0],
+    5: [["sint", "Laatste onderdeel! Fortnite is jouw wereld. Bewijzen!", 4.0],
         ["lars", "Victory Royale incoming.", 3.0]],
   },
 
@@ -104,9 +104,9 @@ window.SURPRISE_CONFIG = {
 
   // Wat de Sint zegt bij een fout antwoord (willekeurig gekozen)
   roasts: [
-    "Fout! Schaam je!\nDe Sint schaamt\nzich ook!",
+    "Fout! Schaam je!",
     "Nee! Zelfs Piet\nwist dit, en die\nzit in de schoorsteen.",
     "Au. Dat staat\nin het grote boek.\nMet rode inkt.",
-    "Fout! Nog één\nzo en je krijgt\neen zak zout.",
+    "Fout! Nog één zo\nen je gaat\nin de zak.",
   ],
 };

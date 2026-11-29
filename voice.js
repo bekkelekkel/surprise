@@ -21,7 +21,7 @@ window.VOICE = (() => {
     groups.push({ titel: "Rap battle", lines: [
       { who: "sint", text: "Ha! De Sint begint. Natuurlijk." },
       { who: "lars", text: "Dat is doorgestoken kaart!" },
-      { who: "sint", text: "Stil jij. DJ Piet, drop die beat!" },
+      { who: "sint", text: "Stil jij. Beatmaster Piet, drop die beat!" },
       { who: "sint", text: `Boem. Jouw beurt, ${n}. Als je durft.` },
       { who: "lars", text: "Mic drop." },
     ] });

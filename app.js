@@ -154,7 +154,7 @@
        2: rap,
        3: jargon,
        4: briefje,
-       5: () => quiz(5, "Fortnite", "Laatste kans! Fortnite is jouw wereld… toch?", C.fortnite) })[id]();
+       5: () => quiz(5, "Fortnite", "Laatste onderdeel! Fortnite is jouw wereld… toch?", C.fortnite) })[id]();
   }
 
   // ---------------- Level 1 + 5: quiz ----------------
@@ -261,7 +261,7 @@
           radTick(); setTimeout(ping, 120);
           playScene([["sint", "Ha! De Sint begint. Natuurlijk.", 3.2],
                      ["lars", "Dat is doorgestoken kaart!", 3.0],
-                     ["sint", "Stil jij. DJ Piet, drop die beat!", 3.2]]);
+                     ["sint", "Stil jij. Beatmaster Piet, drop die beat!", 3.5]]);
           setTimeout(() => { $("#rapSint").hidden = false; $("#tossBtn").closest(".actions").hidden = true;
                              $("#rapSint").scrollIntoView({ behavior: "smooth", block: "start" }); }, 1200);
         }
