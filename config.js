@@ -83,8 +83,8 @@ window.SURPRISE_CONFIG = {
 
   // Level 5: Fortnite-quiz
   fortnite: [
-    { q: "Welk bedrijf maakt Fortnite?",
-      a: ["Ubisoft", "Epic Games", "EA", "Rockstar"], ok: 1 },
+    { q: "Hoeveel goudstaven (Bars) kun je maximaal tegelijk bezitten?",
+      a: ["2500", "10000", "5000", "9999"], ok: 2 },
     { q: "Hoe heet de bus waarmee je naar het eiland vliegt?",
       a: ["Party Bus", "Sky Bus", "Battle Bus", "Loot Bus"], ok: 2 },
     { q: "Wat gebeurt er nadat je de Snoop Dogg-baas verslaat in The Doggpound?",
