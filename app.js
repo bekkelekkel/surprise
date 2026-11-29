@@ -226,8 +226,10 @@
   fadeBg = (to, ms) => _fadeBg(recorderOpen() || !bgStarted ? 0 : to, ms);
 
   let rapPlaying = false;
+  let larsTalk = null;
   function stopRap() {
     clearInterval(rapTimer); rapTimer = null;
+    if (larsTalk) { clearInterval(larsTalk); larsTalk = null; g("rap_move", "lars|0"); }
     audio.pause();
     if (rapPlaying) { rapPlaying = false; g("rap_stop"); }
     fadeBg(BG_VOL, 2000);   // na de rap van de Sint komt de beat weer terug
@@ -301,15 +303,16 @@
     };
 
     // Lars rapt live; zijn mond beweegt tot hij op Klaar drukt
-    let larsTalk = null;
     $("#larsStart").onclick = () => {
       stopRap(); cancelScene();
       $("#larsStart").hidden = true; $("#larsKlaar").hidden = false;
       const keep = () => lars("", 4, 4);   // mond beweegt, geen tekstballon
       keep(); larsTalk = setInterval(keep, 3800);
+      g("rap_move", "lars|1");             // door de knieen, armen opzij, op de maat
     };
     $("#larsKlaar").onclick = () => {
-      clearInterval(larsTalk);
+      clearInterval(larsTalk); larsTalk = null;
+      g("rap_move", "lars|0");
       lars("Mic drop.", 2.0);
       setTimeout(() => complete(2), 1500);
     };
