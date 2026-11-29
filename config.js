@@ -77,8 +77,8 @@ window.SURPRISE_CONFIG = {
       a: ["Rex", "Chop", "Bobby", "Max"], ok: 1 },
     { q: "In welk jaar kwam GTA V voor het eerst uit?",
       a: ["2011", "2015", "2008", "2013"], ok: 3 },
-    { q: "Hoe heet de staat waarin Los Santos ligt?",
-      a: ["San Andreas", "Leonida", "Liberty State", "Vice County"], ok: 0 },
+    { q: "Wat is de naam van de actrice van wie het spook verschijnt op Mount Gordo?",
+      a: ["Jolene Cranley-Evans", "Leonora Johnson", "Poppy Mitchell", "Miranda Cowan"], ok: 0 },
   ],
 
   // Level 5: Fortnite-quiz
