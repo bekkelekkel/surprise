@@ -77,7 +77,7 @@ window.SURPRISE_CONFIG = {
       a: ["Rex", "Chop", "Bobby", "Max"], ok: 1 },
     { q: "In welk jaar kwam GTA V voor het eerst uit?",
       a: ["2011", "2015", "2008", "2013"], ok: 3 },
-    { q: "Wat is de naam van de actrice van wie het spook verschijnt op Mount Gordo?",
+    { q: "Wie verschijnt als spook op Mount Gordo?",
       a: ["Jolene Cranley-Evans", "Leonora Johnson", "Poppy Mitchell", "Miranda Cowan"], ok: 0 },
   ],
 
