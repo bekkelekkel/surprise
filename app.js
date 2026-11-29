@@ -75,10 +75,13 @@
     cancelScene();
     lastScene = lines;
     let t = 0;
-    for (const [who, text, sec] of lines) {
+    for (const [who, text, sec, pose] of lines) {
       const v = voiceFor(who, text);
       const len = v ? Math.max(sec, v.dur + 0.4) : sec;
-      sceneTimers.push(setTimeout(() => (who === "lars" ? lars : sint)(wrap(text), len), t * 1000));
+      sceneTimers.push(setTimeout(() => {
+        (who === "lars" ? lars : sint)(wrap(text), len);
+        if (pose) g("pose", `${who}|${pose}|${len}`);
+      }, t * 1000));
       t += len + 0.7;
     }
   }

@@ -4,14 +4,14 @@
 window.SURPRISE_CONFIG = {
   naam: "Lars",
 
-  // Openingsdialoog: [wie, tekst, seconden]. Wordt rustig na elkaar afgespeeld,
+  // Openingsdialoog: [wie, tekst, seconden, (optioneel) houding "cool"]. Wordt rustig na elkaar afgespeeld,
   // en is opnieuw af te spelen met de knop "Herhaal".
   intro: [
     ["sint", "Dag Lars. Daar ben ik dan. Ben je braaf geweest dit jaar?", 4.5],
     ["lars", "Huh? Sinterklaas? In mijn browser?", 3.0],
     ["sint", "Dat heb ik in mijn grote boek gelezen. Je leest meer van het scherm dan van papier... Ik lees ook dat je denkt dat je alles altijd beter weet.", 8.5],
     ["sint", "GTA, Fortnite, rappen, de opvoeding van Anouk... en dan ook nog fan van Ye!", 5.5],
-    ["lars", "Ye is de GOAT, Sint.", 3.0],
+    ["lars", "Ye is de GOAT, Sint.", 3.0, "cool"],  // "cool" = armen over elkaar, achterover
     ["sint", "Dat zullen we nog wel eens zien. Ik heb 5 opdrachten voor je.", 4.5],
     ["sint", "Haal je ze alle 5, dan geeft de Sint toe dat jij de beste bent.", 4.5],
     ["lars", "Deal. Makkelijk.", 2.5],
