@@ -15,7 +15,7 @@ window.SURPRISE_CONFIG = {
     ["sint", "Dat zullen we nog wel eens zien. Ik heb 5 opdrachten voor je.", 4.5],
     ["sint", "Haal je ze alle 5, dan geeft de Sint toe dat jij de beste bent.", 4.5],
     ["lars", "Deal. Makkelijk.", 2.5],
-    ["sint", "Klik op vakje 1. Succes... je gaat het nodig hebben!", 4.0],
+    ["sint", "Kies vakje 1. Succes... je gaat het nodig hebben!", 4.0],
   ],
 
   // Wat Sint en Lars zeggen als een opdracht opent (ook te herhalen)
@@ -104,7 +104,7 @@ window.SURPRISE_CONFIG = {
 
   // Wat de Sint zegt bij een fout antwoord (willekeurig gekozen)
   roasts: [
-    "Fout! Schaam\nje je? De Sint\nschaamt zich ook!",
+    "Fout! Schaam je!\nDe Sint schaamt\nzich ook!",
     "Nee! Zelfs Piet\nwist dit, en die\nzit in de schoorsteen.",
     "Au. Dat staat\nin het grote boek.\nMet rode inkt.",
     "Fout! Nog één\nzo en je krijgt\neen zak zout.",

@@ -40,10 +40,10 @@ window.VOICE = (() => {
       { who: "lars", text: "Wacht even... dat wist ik echt wel..." },
     ] });
     groups.push({ titel: "Opdracht gehaald", lines: [
-      { who: "sint", text: "Niet slecht! Maar ik kom al 50 jaar aangezet!" },
+      { who: "sint", text: "Niet slecht! Maar ik doe dit al 500 jaar!" },
       { who: "lars", text: "Haha! Makkelijk. Volgende level!" },
       { who: "sint", text: "Oké, niet slecht... maar mijn flow is beter." },
-      { who: "sint", text: "Haha! Niemand snapt het! Ook Piet niet!" },
+      { who: "sint", text: "Wonder boven wonder... Piet snapt het!" },
       { who: "sint", text: "Gevonden! Je hebt ogen als een Zwarte Piet!" },
       { who: "sint", text: "Victory Royale! Zelfs de Sint is onder de indruk..." },
     ] });
