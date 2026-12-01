@@ -22,7 +22,9 @@
     try { localStorage.setItem(STORE, JSON.stringify(done)); } catch {}
   }
   const isDone = (id) => done.includes(id);
-  const isUnlocked = (id) => id === 1 || isDone(id - 1);
+  // Testmodus (alleen voor de maker): adres eindigt op ?test -> alle vakjes open + knop Skip
+  const TEST = new URLSearchParams(location.search).has("test");
+  const isUnlocked = (id) => TEST || id === 1 || isDone(id - 1);
 
   // ---------------- brug naar Godot (iframe) ----------------
   const frame = $("#game");
@@ -137,10 +139,10 @@
   function complete(id) {
     currentLevel = null;
     if (!isDone(id)) { done.push(id); save(); }
-    g("level_complete", id);
     renderBoard();
-    if (done.length === 5) setTimeout(win, 3500);
+    if (done.length === 5) { cancelScene(); closePanel(); win(); }   // laatste opdracht: meteen naar de eindpagina
     else {
+      g("level_complete", id);
       openPanel(`<h3>Vakje ${id} is open! 🎉</h3><p>De Sint is (een beetje) onder de indruk. Op naar vakje ${id + 1}.</p>
         <div class="actions"><button class="btn btn-gold" id="nextBtn">Volgende opdracht</button></div>`);
       $("#nextBtn").onclick = () => openLevel(id + 1);
@@ -177,7 +179,9 @@
       if (n === v.ok) {
         b.classList.add("right");
         fb.className = "feedback good"; fb.textContent = "Goed!";
-        ping();
+        // eigen geluid bij deze vraag (config: sfx), anders de gewone ping
+        if (v.sfx && SFX[v.sfx]) { try { SFX[v.sfx].currentTime = 0; SFX[v.sfx].play().catch(() => {}); } catch {} }
+        else ping();
         document.querySelectorAll(".opt").forEach((o) => (o.disabled = true));
         g("sint_nod");
         setTimeout(() => { i++; i < vragen.length ? show() : complete(id); }, 900);
@@ -227,8 +231,11 @@
 
   let rapPlaying = false;
   let larsTalk = null;
+  let skipToLars = null;
+  let prisjTimer = null;    // prisjadka van Lars, 10 s na het begin van zijn rap   // testmodus: rap van de Sint overslaan
   function stopRap() {
     clearInterval(rapTimer); rapTimer = null;
+    clearTimeout(prisjTimer); prisjTimer = null;
     if (larsTalk) { clearInterval(larsTalk); larsTalk = null; g("rap_move", "lars|0"); }
     audio.pause();
     if (rapPlaying) { rapPlaying = false; g("rap_stop"); }
@@ -281,6 +288,13 @@
       $("#rapLars").hidden = false;
       $("#rapLars").scrollIntoView({ behavior: "smooth", block: "start" });
     };
+    skipToLars = () => {
+      cancelScene();
+      $("#tossBtn").closest(".actions").hidden = true;
+      $("#rapSint").hidden = true;
+      if (rapPlaying) audio.onended = null;
+      sintDone();
+    };
 
     // Ronde 1: alleen de muziek. Sint en Lars draaien naar elkaar, armen over elkaar,
     // Sint zet zijn staf neer, ze deinen mee en Sint praat rustig mee (geen tekst/ballonnen).
@@ -309,9 +323,11 @@
       const keep = () => lars("", 4, 4);   // mond beweegt, geen tekstballon
       keep(); larsTalk = setInterval(keep, 3800);
       g("rap_move", "lars|1");             // door de knieen, armen opzij, op de maat
+      prisjTimer = setTimeout(() => g("prisjadka", "lars"), 10000);   // na 10 s een kozakkendans: 4 trappen
     };
     $("#larsKlaar").onclick = () => {
       clearInterval(larsTalk); larsTalk = null;
+      clearTimeout(prisjTimer); prisjTimer = null;
       g("rap_move", "lars|0");
       lars("Mic drop.", 2.0);
       setTimeout(() => complete(2), 1500);
@@ -334,7 +350,13 @@
       <p>Piet snapt helemaal niks van Technische Bedrijfskunde. Leg hem deze termen uit, ${C.naam}.
       (De familie speelt Piet.) Snapt Piet het? Vink hem af.</p>
       <div class="terms">${C.jargon.map((j, n) => `<label class="term"><input type="checkbox" data-n="${n}"><span><b>${j.term}</b><small>${j.tip}</small></span></label>`).join("")}</div>
-      <div class="actions"><button class="btn btn-gold" id="pietSnapt" disabled>Piet snapt het! 🎓</button></div>`);
+      <div class="actions"><button class="btn btn-gold" id="pietSnapt" disabled>Piet snapt het! 🎓</button>
+      <button class="btn btn-small" id="spiek">💡 Spiekbriefje voor Piet</button></div>`);
+    // de uitleg staat verborgen; alleen Piet (de familie) mag spieken
+    $("#spiek").onclick = () => {
+      const open = $(".terms").classList.toggle("show-tips");
+      $("#spiek").textContent = open ? "🙈 Spiekbriefje weg" : "💡 Spiekbriefje voor Piet";
+    };
     const boxes = [...document.querySelectorAll(".term input")];
     const reacties = ["Piet: 'Ahhh... nee.'", "Piet: 'Dus... pepernoten?'", "Piet: 'Ik snap het! ...denk ik.'"];
     boxes.forEach((b) => b.addEventListener("change", () => {
@@ -365,6 +387,9 @@
 
   // ---------------- Winst ----------------
   function win() {
+    hideBubbles();
+    document.body.classList.add("winning");   // spel als vak naast de eindtekst: Lars doet de wiggle
+    g("win_dance", "1");
     g("win");
     $("#win").hidden = false;
     confetti();
@@ -393,7 +418,8 @@
   }
 
   // ---------------- geluidseffecten (Godot vraagt erom via postMessage) ----------------
-  const SFX = { tik: new Audio("audio/tik.wav"), scheet: new Audio("audio/scheet.mp3"), ping: new Audio("audio/ping.wav") };
+  const SFX = { tik: new Audio("audio/tik.wav"), scheet: new Audio("audio/scheet.mp3"), ping: new Audio("audio/ping.wav"),
+                victory: new Audio("audio/victory.mp3") };
   // rad-tikjes: kleine pool zodat snelle tikjes elkaar niet afkappen
   const RAD = Array.from({ length: 4 }, () => { const a = new Audio("audio/rad.wav"); a.preload = "auto"; return a; });
   let radI = 0;
@@ -468,7 +494,21 @@
     if (done.length === 0 && $("#panel").hidden) return playScene(C.intro);
     if (next) openLevel(next.id);
   };
-  $("#winClose").onclick = () => { $("#win").hidden = true; };
+  // Skip (testmodus): rap van de Sint overslaan, anders de huidige opdracht meteen halen
+  if (TEST) {
+    $("#skipBtn").hidden = false;
+    $("#skipBtn").onclick = () => {
+      // in de rap battle: meteen naar de beurt van Lars (loting en rap van de Sint overslaan)
+      if (currentLevel === 2 && skipToLars && $("#rapLars") && $("#rapLars").hidden) return skipToLars();
+      cancelScene(); hideBubbles();
+      if (currentLevel) complete(currentLevel);
+    };
+  }
+  $("#winClose").onclick = () => {
+    $("#win").hidden = true;
+    document.body.classList.remove("winning");
+    g("win_dance", "0");
+  };
   $("#resetBtn").onclick = () => {
     if (confirm("Alle voortgang wissen en opnieuw beginnen?")) { done = []; save(); closePanel(); renderBoard(); }
   };

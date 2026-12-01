@@ -9,7 +9,8 @@ window.SURPRISE_CONFIG = {
   intro: [
     ["sint", "Dag Lars. Daar ben ik dan. Ben je braaf geweest dit jaar?", 4.5],
     ["lars", "Huh? Sinterklaas? In mijn browser?", 3.0],
-    ["sint", "Dat heb ik in mijn grote boek gelezen. Je leest meer van het scherm dan van papier... Ik lees ook dat je denkt dat je alles altijd beter weet.", 8.5],
+    ["sint", "Dat heb ik in mijn grote boek gelezen. Je leest meer van het scherm dan van papier...", 5.5],
+    ["sint", "Ik lees ook dat je denkt dat je alles altijd beter weet.", 4.0],
     ["sint", "GTA, Fortnite, rappen, de opvoeding van Anouk... en dan ook nog fan van Ye!", 5.5],
     ["lars", "Ye is de GOAT, Sint.", 3.0, "cool"],  // "cool" = armen over elkaar, achterover
     ["sint", "Dat zullen we nog wel eens zien. Ik heb 5 opdrachten voor je.", 4.5],
@@ -89,10 +90,10 @@ window.SURPRISE_CONFIG = {
       a: ["Party Bus", "Sky Bus", "Battle Bus", "Loot Bus"], ok: 2 },
     { q: "Wat gebeurt er nadat je de Snoop Dogg-baas verslaat in The Doggpound?",
       a: ["Je krijgt zijn Drum Gun, kluissleutel en hij vecht met je mee.", "Je krijgt zijn Boogie Bomb, een medaillon en de Lowrider Glider.", "Je krijgt zijn Mythic SCAR en hij verdwijnt via een rift.", "Je krijgt alleen zijn Drum Gun en een kluissleutel voor The Yacht."], ok: 0 },
-    { q: "Wat staat er in beeld als je als laatste overblijft?",
-      a: ["Winner Winner Chicken Dinner", "Game Over", "Ace!", "Victory Royale"], ok: 3 },
     { q: "Met welke drie materialen kun je bouwen?",
       a: ["Hout, glas en ijs", "Hout, steen en metaal", "Steen, zand en klei", "Metaal, plastic en hout"], ok: 1 },
+    { q: "Wat staat er in beeld als je als laatste overblijft?",
+      a: ["Winner Winner Chicken Dinner", "Game Over", "Ace!", "Victory Royale"], ok: 3, sfx: "victory" },   // sfx = eigen geluid bij goed antwoord (audio/victory.mp3)
   ],
 
   // Level 3: termen uit Technische Bedrijfskunde die Lars moet uitleggen
