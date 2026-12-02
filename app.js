@@ -1,7 +1,7 @@
 (() => {
   const C = window.SURPRISE_CONFIG;
   // Versienummer: bij elke publicatie ophogen. Staat klein op het beginscherm en onderaan de pagina.
-  const VERSIE = "versie 39 · 2 dec 22:30";
+  const VERSIE = "versie 40 · 2 dec 21:40";
   document.querySelectorAll(".versie").forEach((el) => (el.textContent = VERSIE));
   const $ = (s) => document.querySelector(s);
   const STORE = "sint-surprise-v1";
@@ -96,6 +96,11 @@
   const voiceFor = (who, text) => VOICES[VOICE.key(who, text)];
   // Godot vraagt dit: is de zin ingesproken? Dan wacht de mond op het echte geluid.
   window.hasVoice = (who, text) => !!voiceFor(who === "lars" ? "lars" : "sint", text);
+  // Godot vraagt dit om te weten wanneer de volgende mag praten (duur opname + apparaatvertraging)
+  window.voiceDur = (who, text) => {
+    const v = voiceFor(who === "lars" ? "lars" : "sint", text);
+    return v ? v.dur + Math.max(0, devLag() + stemOffset / 1000) : 0;
+  };
   const playing = { sint: null, lars: null };
   // Vertraging van het apparaat: Android/Smart View/bluetooth laten het geluid later horen dan het start.
   // Mond + ballon wachten even lang. Extra bijstellen kan in de testmodus (onthouden op dit toestel).
@@ -173,6 +178,7 @@
   let lastScene = null;
   let currentLevel = null;
   function cancelScene() { sceneTimers.forEach(clearTimeout); sceneTimers = []; }
+  let sceneEndAt = 0;   // tijdstip (ms) waarop de lopende dialoog klaar is
   function playScene(lines) {
     cancelScene();
     lastScene = lines;
@@ -186,6 +192,7 @@
       }, t * 1000));
       t += len + 0.7;
     }
+    sceneEndAt = Date.now() + Math.max(0, t - 0.7) * 1000;
   }
   function playIntro() {
     const next = LEVELS.find((l) => !isDone(l.id));
@@ -280,7 +287,7 @@
         b.classList.add("right");
         fb.className = "feedback good"; fb.textContent = "Goed!";
         // eigen geluid bij deze vraag (config: sfx), anders de gewone ping
-        if (v.sfx && SFX[v.sfx]) { try { SFX[v.sfx].currentTime = 0; SFX[v.sfx].play().catch(() => {}); } catch {} }
+        if (v.sfx && SFX[v.sfx]) playSfx(v.sfx);
         else ping();
         document.querySelectorAll(".opt").forEach((o) => (o.disabled = true));
         g("sint_nod");
@@ -358,9 +365,16 @@
         <button class="btn btn-gold" id="larsKlaar" hidden>Klaar! 🎤⬇</button></div>
       </div>`);
 
+    // loten kan pas als de Sint en Lars uitgepraat zijn (anders praten ze door het loten heen)
+    const waitTalk = sceneEndAt - Date.now();
+    if (waitTalk > 0) {
+      $("#tossBtn").disabled = true;
+      setTimeout(() => { const b = $("#tossBtn"); if (b) b.disabled = false; }, waitTalk);
+    }
     // loting: draait tussen Sint en Lars, maar... de Sint wint altijd
     $("#tossBtn").onclick = () => {
       $("#tossBtn").disabled = true;
+      cancelScene(); hideBubbles();
       const names = ["Sint", C.naam]; let n = 0, delay = 70;
       const spin = () => {
         $("#tossName").textContent = names[n++ % 2];
@@ -520,13 +534,27 @@
   }
 
   // ---------------- geluidseffecten (Godot vraagt erom via postMessage) ----------------
-  const SFX = { tik: new Audio("audio/tik.wav"), scheet: new Audio("audio/scheet.mp3"), ping: new Audio("audio/ping.wav"),
+  const SFX = { tik: new Audio("audio/tik.wav"), scheet: new Audio("audio/scheet.mp3?k=40"), ping: new Audio("audio/ping.wav"),
                 victory: new Audio("audio/victory.mp3") };
   // rad-tikjes: kleine pool zodat snelle tikjes elkaar niet afkappen
   const RAD = Array.from({ length: 4 }, () => { const a = new Audio("audio/rad.wav"); a.preload = "auto"; return a; });
   let radI = 0;
-  const radTick = () => { const a = RAD[radI++ % RAD.length]; try { a.currentTime = 0; a.play().catch(() => {}); } catch {} };
-  const ping = () => { try { SFX.ping.currentTime = 0; SFX.ping.play().catch(() => {}); } catch {} };
+  // effecten ook in het geheugen (Web Audio): starten meteen, zonder de vertraging van <audio>
+  const SFX_BUF = {};
+  const SFX_FILES = { tik: "tik.wav", scheet: "scheet.mp3", ping: "ping.wav", victory: "victory.mp3", rad: "rad.wav" };
+  if (actx) for (const [n, f] of Object.entries(SFX_FILES))
+    fetch("audio/" + f + "?k=40").then((r) => r.arrayBuffer())
+      .then((b) => new Promise((res, rej) => actx.decodeAudioData(b, res, rej))).then((buf) => (SFX_BUF[n] = buf)).catch(() => {});
+  function playSfx(name) {
+    if (actx && SFX_BUF[name] && actx.state === "running") {
+      const src = actx.createBufferSource(); src.buffer = SFX_BUF[name]; src.connect(actx.destination); src.start(); return;
+    }
+    const a = name === "rad" ? RAD[radI++ % RAD.length] : SFX[name];
+    if (!a) return;
+    try { a.currentTime = 0; a.play().catch(() => {}); } catch {}
+  }
+  const radTick = () => playSfx("rad");
+  const ping = () => playSfx("ping");
   Object.values(SFX).forEach((a) => (a.preload = "auto"));
   function unlockSfx() {   // telefoons: geluid moet eerst één keer binnen een klik gestart zijn
     for (const a of Object.values(SFX)) {
@@ -537,9 +565,7 @@
   addEventListener("message", (e) => {
     const m = e.data;
     if (!m || m.type !== "sfx" || !SFX[m.name]) return;
-    const a = SFX[m.name];
-    a.currentTime = 0;
-    a.play().catch(() => {});
+    playSfx(m.name);
     if (m.name === "tik") setTimeout(() => lars("AU!", 1.6), 250);   // bij de scheet: geen tekst, alleen het geluid
   });
 
