@@ -1,5 +1,8 @@
 (() => {
   const C = window.SURPRISE_CONFIG;
+  // Versienummer: bij elke publicatie ophogen. Staat klein op het beginscherm en onderaan de pagina.
+  const VERSIE = "versie 35 · 2 dec 20:55";
+  document.querySelectorAll(".versie").forEach((el) => (el.textContent = VERSIE));
   const $ = (s) => document.querySelector(s);
   const STORE = "sint-surprise-v1";
 
