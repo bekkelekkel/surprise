@@ -1,7 +1,7 @@
 (() => {
   const C = window.SURPRISE_CONFIG;
   // Versienummer: bij elke publicatie ophogen. Staat klein op het beginscherm en onderaan de pagina.
-  const VERSIE = "versie 36 · 2 dec 21:05";
+  const VERSIE = "versie 37 · 2 dec 21:40";
   document.querySelectorAll(".versie").forEach((el) => (el.textContent = VERSIE));
   const $ = (s) => document.querySelector(s);
   const STORE = "sint-surprise-v1";
@@ -97,6 +97,13 @@
   // Godot vraagt dit: is de zin ingesproken? Dan wacht de mond op het echte geluid.
   window.hasVoice = (who, text) => !!voiceFor(who === "lars" ? "lars" : "sint", text);
   const playing = { sint: null, lars: null };
+  // Vertraging van het apparaat: Android/Smart View/bluetooth laten het geluid later horen dan het start.
+  // Mond + ballon wachten even lang. Extra bijstellen kan in de testmodus (onthouden op dit toestel).
+  const OFFSET_KEY = "surprise_stem_offset";
+  let stemOffset = 0;
+  try { stemOffset = +localStorage.getItem(OFFSET_KEY) || 0; } catch {}
+  const devLag = () => (actx ? (actx.outputLatency || 0) + (actx.baseLatency || 0) : 0);
+  let lastLag = 0, lastPath = "-";
   function speakVoice(who, text) {
     const k = VOICE.key(who, text), v = VOICES[k];
     if (!v) return 0;
@@ -106,22 +113,59 @@
       const src = actx.createBufferSource();
       src.buffer = VOICE_BUF[k];
       src.connect(actx.destination);
-      src.start();
+      const lag = devLag() + stemOffset / 1000;
+      // negatieve bijstelling = geluid later starten i.p.v. de mond
+      src.start(lag < 0 ? actx.currentTime - lag : 0);
       playing[who] = { pause: () => { try { src.stop(); } catch {} } };
-      g("mouth", `${who}|${VOICE_BUF[k].duration}`);
-      return v.dur;
+      const d = VOICE_BUF[k].duration;
+      lastLag = Math.max(0, lag); lastPath = "geheugen";
+      if (lastLag > 0.01) setTimeout(() => g("mouth", `${who}|${d}`), lastLag * 1000);
+      else g("mouth", `${who}|${d}`);
+      showDiag();
+      return v.dur + lastLag;
     }
     const a = VOICE_AUDIO[k] || new Audio("audio/stem/" + v.file);
     playing[who] = a;
     let started = false;
+    const lag = Math.max(0, devLag() + stemOffset / 1000);
+    lastLag = 0; lastPath = "normaal";   // ballon meteen; mond wacht op het geluid
     const go = () => {   // mond start pas als het geluid echt speelt, en duurt even lang als de rest van de opname
       if (started) return; started = true;
-      g("mouth", `${who}|${Math.max(0.3, v.dur - (a.currentTime || 0))}`);
+      const rest = Math.max(0.3, v.dur - (a.currentTime || 0));
+      setTimeout(() => g("mouth", `${who}|${rest}`), lag * 1000);
     };
+    showDiag();
     a.addEventListener("playing", go, { once: true });
     try { a.currentTime = 0; } catch {}
     a.play().catch(go);   // geluid geblokkeerd: dan toch de mond laten bewegen
     return v.dur;
+  }
+
+  // testmodus: regelaar voor de stem-vertraging + info
+  let diagEl = null;
+  function showDiag() {
+    if (!diagEl) return;
+    diagEl.querySelector(".off").textContent = (stemOffset > 0 ? "+" : "") + stemOffset + " ms";
+    diagEl.querySelector(".inf").textContent =
+      `apparaat ${Math.round(devLag() * 1000)} ms · laatste: ${lastPath}` + (actx ? ` (${actx.state})` : "");
+  }
+  if (TEST) {
+    diagEl = document.createElement("div");
+    diagEl.style.cssText = "position:fixed;left:6px;bottom:6px;z-index:9999;background:rgba(0,0,0,.75);color:#fff;" +
+      "font:13px/1.3 sans-serif;padding:6px 8px;border-radius:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:95vw";
+    diagEl.innerHTML = '<span>Mond later:</span><button class="m">−</button><b class="off"></b><button class="p">+</button>' +
+      '<button class="t">test</button><small class="inf" style="opacity:.8;width:100%"></small>';
+    diagEl.querySelectorAll("button").forEach((b) => (b.style.cssText = "font-size:16px;min-width:34px;padding:2px 6px"));
+    const setOff = (d) => {
+      stemOffset = Math.max(-500, Math.min(1500, stemOffset + d));
+      try { localStorage.setItem(OFFSET_KEY, String(stemOffset)); } catch {}
+      showDiag();
+    };
+    diagEl.querySelector(".m").onclick = () => setOff(-50);
+    diagEl.querySelector(".p").onclick = () => setOff(50);
+    diagEl.querySelector(".t").onclick = () => { const l = C.intro && C.intro[0]; if (l) sint(wrap(l[1]), l[2]); };
+    document.body.appendChild(diagEl);
+    showDiag();
   }
 
   // ---------------- scènes (dialogen) + herhaal ----------------
@@ -516,12 +560,16 @@
         const u = $("#unwrapMsg"); u.textContent = "🎁 " + C.eindTekst; u.hidden = false;
       }, ((vdur || +m.dur || 3) + 0.4) * 1000);
     }
-    el.textContent = String(m.text).replace(/\s*\n\s*/g, " ");
-    el.hidden = false;
-    placeBubble(el, m.who === "lars" ? "lars" : "sint", m.hx);
-    el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+    const show = () => {
+      el.textContent = String(m.text).replace(/\s*\n\s*/g, " ");
+      el.hidden = false;
+      placeBubble(el, m.who === "lars" ? "lars" : "sint", m.hx);
+      el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+      clearTimeout(bubbleTimers[m.who]);
+      bubbleTimers[m.who] = setTimeout(() => (el.hidden = true), Math.max(1.5, +m.dur || 3) * 1000 + 600);
+    };
     clearTimeout(bubbleTimers[m.who]);
-    bubbleTimers[m.who] = setTimeout(() => (el.hidden = true), Math.max(1.5, +m.dur || 3) * 1000 + 600);
+    if (vdur && lastLag > 0.01) bubbleTimers[m.who] = setTimeout(show, lastLag * 1000); else show();
   });
 
   // Ballon horizontaal bij het hoofd van de spreker; het puntje wijst naar het hoofd.
