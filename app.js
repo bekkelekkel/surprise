@@ -1,7 +1,7 @@
 (() => {
   const C = window.SURPRISE_CONFIG;
   // Versienummer: bij elke publicatie ophogen. Staat klein op het beginscherm en onderaan de pagina.
-  const VERSIE = "versie 37 · 2 dec 21:40";
+  const VERSIE = "versie 38 · 2 dec 22:05";
   document.querySelectorAll(".versie").forEach((el) => (el.textContent = VERSIE));
   const $ = (s) => document.querySelector(s);
   const STORE = "sint-surprise-v1";
@@ -73,7 +73,7 @@
       VOICES = m || {};
       const entries = Object.entries(VOICES);
       for (const [k, v] of entries) {
-        const a = new Audio("audio/stem/" + v.file);
+        const a = new Audio("audio/stem/" + v.file + "?k=38");
         a.preload = "auto";
         VOICE_AUDIO[k] = a;
       }
@@ -86,7 +86,7 @@
         while (i < entries.length) {
           const [k, v] = entries[i++];
           try {
-            const buf = await (await fetch("audio/stem/" + v.file)).arrayBuffer();
+            const buf = await (await fetch("audio/stem/" + v.file + "?k=38")).arrayBuffer();
             VOICE_BUF[k] = await new Promise((res, rej) => actx.decodeAudioData(buf, res, rej));
           } catch {}
         }
@@ -99,7 +99,7 @@
   const playing = { sint: null, lars: null };
   // Vertraging van het apparaat: Android/Smart View/bluetooth laten het geluid later horen dan het start.
   // Mond + ballon wachten even lang. Extra bijstellen kan in de testmodus (onthouden op dit toestel).
-  const OFFSET_KEY = "surprise_stem_offset";
+  const OFFSET_KEY = "surprise_stem_offset2";
   let stemOffset = 0;
   try { stemOffset = +localStorage.getItem(OFFSET_KEY) || 0; } catch {}
   const devLag = () => (actx ? (actx.outputLatency || 0) + (actx.baseLatency || 0) : 0);
@@ -124,7 +124,7 @@
       showDiag();
       return v.dur + lastLag;
     }
-    const a = VOICE_AUDIO[k] || new Audio("audio/stem/" + v.file);
+    const a = VOICE_AUDIO[k] || new Audio("audio/stem/" + v.file + "?k=38");
     playing[who] = a;
     let started = false;
     const lag = Math.max(0, devLag() + stemOffset / 1000);
