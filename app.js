@@ -49,22 +49,46 @@
   }
   const sint = (text, sec = 3.5, mouth = -1) => g("sint_talk", `${text}|${mouth}|${sec}`);
   const lars = (text, sec = 3.0, mouth = -1) => g("lars_talk", `${text}|${mouth}|${sec}`);
+  // Straf bij een fout antwoord: tik met de staf (Sint zegt er iets bij) of scheet (alleen het geluid, geen tekst)
+  function punish(say) {
+    const kind = Math.random() < 0.5 ? "tik" : "scheet";
+    if (kind === "tik" && say) say();
+    else hideBubbles();
+    g("punish", kind);
+    return kind;
+  }
   const roast = () => C.roasts[Math.floor(Math.random() * C.roasts.length)];
 
   // ---------------- ingesproken stemmen (audio/stem/manifest.json) ----------------
   let VOICES = {};
+  const VOICE_AUDIO = {};   // alle opnames vooraf ingeladen, zodat ze meteen kunnen starten
   fetch("audio/stem/manifest.json", { cache: "no-cache" })
-    .then((r) => (r.ok ? r.json() : {})).then((m) => (VOICES = m || {})).catch(() => {});
+    .then((r) => (r.ok ? r.json() : {})).then((m) => {
+      VOICES = m || {};
+      for (const [k, v] of Object.entries(VOICES)) {
+        const a = new Audio("audio/stem/" + v.file);
+        a.preload = "auto";
+        VOICE_AUDIO[k] = a;
+      }
+    }).catch(() => {});
   const voiceFor = (who, text) => VOICES[VOICE.key(who, text)];
+  // Godot vraagt dit: is de zin ingesproken? Dan wacht de mond op het echte geluid.
+  window.hasVoice = (who, text) => !!voiceFor(who === "lars" ? "lars" : "sint", text);
   const playing = { sint: null, lars: null };
   function speakVoice(who, text) {
-    const v = voiceFor(who, text);
+    const k = VOICE.key(who, text), v = VOICES[k];
     if (!v) return 0;
     try { if (playing[who]) playing[who].pause(); } catch {}
-    const a = new Audio("audio/stem/" + v.file);
+    const a = VOICE_AUDIO[k] || new Audio("audio/stem/" + v.file);
     playing[who] = a;
-    a.play().catch(() => {});
-    g("mouth", `${who}|${v.dur}`);     // mond beweegt precies zo lang als de opname
+    let started = false;
+    const go = () => {   // mond start pas als het geluid echt speelt, en duurt even lang als de rest van de opname
+      if (started) return; started = true;
+      g("mouth", `${who}|${Math.max(0.3, v.dur - (a.currentTime || 0))}`);
+    };
+    a.addEventListener("playing", go, { once: true });
+    try { a.currentTime = 0; } catch {}
+    a.play().catch(go);   // geluid geblokkeerd: dan toch de mond laten bewegen
     return v.dur;
   }
 
@@ -189,8 +213,8 @@
         fouten++; cancelScene();
         b.classList.add("wrong"); b.disabled = true;
         fb.className = "feedback bad"; fb.textContent = "Fout… probeer het nog eens.";
-        sint(roast(), 3.5); g("punish");
-        if (fouten === 3) setTimeout(() => lars("Wacht even...\ndat wist ik\necht wel...", 2.5), 700);
+        const straf = punish(() => sint(roast(), 3.5));
+        if (fouten === 3 && straf === "tik") setTimeout(() => lars("Wacht even...\ndat wist ik\necht wel...", 2.5), 700);
       }
     };
     show();
@@ -378,7 +402,7 @@
       if (v === C.briefjeCode.toUpperCase()) { ping(); g("sint_nod"); complete(4); }
       else {
         $("#fb").className = "feedback bad"; $("#fb").textContent = "Dat is hem niet. Zoek verder!";
-        cancelScene(); g("sint_say", "level4_fail"); g("punish");
+        cancelScene(); punish(() => g("sint_say", "level4_fail"));
       }
     };
     $("#checkCode").onclick = check;
@@ -438,7 +462,7 @@
     const a = SFX[m.name];
     a.currentTime = 0;
     a.play().catch(() => {});
-    setTimeout(() => (m.name === "tik" ? lars("AU!", 1.6) : lars("BAH! Sint!!", 2.2)), 250);
+    if (m.name === "tik") setTimeout(() => lars("AU!", 1.6), 250);   // bij de scheet: geen tekst, alleen het geluid
   });
 
   // ---------------- tekstballonnen (Godot stuurt via postMessage) ----------------
