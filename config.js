@@ -35,6 +35,9 @@ window.SURPRISE_CONFIG = {
   },
 
   // Level 4: de code die op het verstopte briefje staat (hoofdletters maakt niet uit)
+  // Eindpagina: verschijnt groot in beeld nadat Lars zijn laatste zin heeft gezegd
+  eindTekst: "Pak je QR-code maar uit.",
+
   briefjeCode: "POEPSTREEPJE",
   briefjeHint: "Daar waar jij je strepen nalaat.",
 

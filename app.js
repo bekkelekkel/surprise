@@ -410,8 +410,10 @@
   }
 
   // ---------------- Winst ----------------
+  let unwrapTimer = null;
   function win() {
     hideBubbles();
+    clearTimeout(unwrapTimer); $("#unwrapMsg").hidden = true;
     document.body.classList.add("winning");   // spel als vak naast de eindtekst: Lars doet de wiggle
     g("win_dance", "1");
     g("win");
@@ -474,6 +476,14 @@
     if (!String(m.text).trim()) { el.hidden = true; return; }
     const vdur = speakVoice(m.who === "lars" ? "lars" : "sint", m.text);
     if (vdur) m.dur = Math.max(+m.dur || 0, vdur + 0.3);
+    // eindpagina: als Lars zijn laatste zin heeft gezegd, komt de eindtekst groot in beeld
+    if (m.who === "lars" && document.body.classList.contains("winning") && C.eindTekst) {
+      clearTimeout(unwrapTimer);
+      unwrapTimer = setTimeout(() => {
+        if (!document.body.classList.contains("winning")) return;
+        const u = $("#unwrapMsg"); u.textContent = "🎁 " + C.eindTekst; u.hidden = false;
+      }, ((vdur || +m.dur || 3) + 0.4) * 1000);
+    }
     el.textContent = String(m.text).replace(/\s*\n\s*/g, " ");
     el.hidden = false;
     placeBubble(el, m.who === "lars" ? "lars" : "sint", m.hx);
@@ -530,6 +540,7 @@
   }
   $("#winClose").onclick = () => {
     $("#win").hidden = true;
+    clearTimeout(unwrapTimer); $("#unwrapMsg").hidden = true;
     document.body.classList.remove("winning");
     g("win_dance", "0");
   };
