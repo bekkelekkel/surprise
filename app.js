@@ -1,7 +1,7 @@
 (() => {
   const C = window.SURPRISE_CONFIG;
   // Versienummer: bij elke publicatie ophogen. Staat klein op het beginscherm en onderaan de pagina.
-  const VERSIE = "versie 38 · 2 dec 22:05";
+  const VERSIE = "versie 39 · 2 dec 22:30";
   document.querySelectorAll(".versie").forEach((el) => (el.textContent = VERSIE));
   const $ = (s) => document.querySelector(s);
   const STORE = "sint-surprise-v1";
@@ -576,8 +576,15 @@
   // Sint: ballon links van zijn hoofd, Lars: rechts ervan (zo overlappen ze elkaar niet).
   function placeBubble(el, who, hx) {
     const stage = $("#stage").getBoundingClientRect();
+    // Lange tekst: ballon breder maken (tot over beide poppetjes heen) i.p.v. hoger,
+    // zodat hij boven de hoofden blijft en niet over het hoofd van de Sint valt.
+    el.style.right = "auto"; el.style.left = "0px"; el.style.maxWidth = "";
+    if (stage.width) {
+      const lh = parseFloat(getComputedStyle(el).lineHeight) || 24;
+      const maxH = Math.min(lh * 2 + 30, stage.height * 0.25);
+      for (let pct = 38; el.offsetHeight > maxH && pct < 96; pct += 8) el.style.maxWidth = Math.min(96, pct + 8) + "%";
+    }
     if (typeof hx !== "number" || !stage.width) { el.style.left = el.style.right = ""; return; }
-    el.style.right = "auto"; el.style.left = "0px";
     const w = el.offsetWidth, pad = 8, anchor = hx * stage.width;
     let left = who === "lars" ? anchor - 34 : anchor - w + 34;
     left = Math.max(pad, Math.min(stage.width - w - pad, left));
