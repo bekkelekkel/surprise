@@ -61,15 +61,34 @@
 
   // ---------------- ingesproken stemmen (audio/stem/manifest.json) ----------------
   let VOICES = {};
-  const VOICE_AUDIO = {};   // alle opnames vooraf ingeladen, zodat ze meteen kunnen starten
+  const VOICE_AUDIO = {};   // reserve: gewone audio-elementen
+  const VOICE_BUF = {};     // opnames helemaal in het geheugen (Web Audio): starten zonder vertraging
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const actx = AC ? new AC() : null;   // start "suspended"; wordt aangezet bij de klik op Start
   fetch("audio/stem/manifest.json", { cache: "no-cache" })
-    .then((r) => (r.ok ? r.json() : {})).then((m) => {
+    .then((r) => (r.ok ? r.json() : {})).then(async (m) => {
       VOICES = m || {};
-      for (const [k, v] of Object.entries(VOICES)) {
+      const entries = Object.entries(VOICES);
+      for (const [k, v] of entries) {
         const a = new Audio("audio/stem/" + v.file);
         a.preload = "auto";
         VOICE_AUDIO[k] = a;
       }
+      if (!actx) return;
+      // de openingszinnen eerst, dan de rest; 4 tegelijk downloaden en klaarzetten
+      const introKeys = new Set(C.intro.map(([who, text]) => VOICE.key(who, text)));
+      entries.sort((x, y) => (introKeys.has(y[0]) ? 1 : 0) - (introKeys.has(x[0]) ? 1 : 0));
+      let i = 0;
+      const worker = async () => {
+        while (i < entries.length) {
+          const [k, v] = entries[i++];
+          try {
+            const buf = await (await fetch("audio/stem/" + v.file)).arrayBuffer();
+            VOICE_BUF[k] = await new Promise((res, rej) => actx.decodeAudioData(buf, res, rej));
+          } catch {}
+        }
+      };
+      await Promise.all([worker(), worker(), worker(), worker()]);
     }).catch(() => {});
   const voiceFor = (who, text) => VOICES[VOICE.key(who, text)];
   // Godot vraagt dit: is de zin ingesproken? Dan wacht de mond op het echte geluid.
@@ -79,6 +98,16 @@
     const k = VOICE.key(who, text), v = VOICES[k];
     if (!v) return 0;
     try { if (playing[who]) playing[who].pause(); } catch {}
+    // snelste weg: opname staat al in het geheugen -> meteen afspelen, mond tegelijk
+    if (actx && VOICE_BUF[k] && actx.state === "running") {
+      const src = actx.createBufferSource();
+      src.buffer = VOICE_BUF[k];
+      src.connect(actx.destination);
+      src.start();
+      playing[who] = { pause: () => { try { src.stop(); } catch {} } };
+      g("mouth", `${who}|${VOICE_BUF[k].duration}`);
+      return v.dur;
+    }
     const a = VOICE_AUDIO[k] || new Audio("audio/stem/" + v.file);
     playing[who] = a;
     let started = false;
@@ -512,6 +541,7 @@
   document.querySelectorAll(".naam").forEach((n) => (n.textContent = C.naam));
   $("#startBtn").onclick = () => {
     unlockSfx();
+    try { if (actx && actx.state !== "running") actx.resume(); } catch {}
 
     $("#intro").hidden = true;
     $("#app").hidden = false;
