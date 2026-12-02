@@ -1,14 +1,272 @@
 {
-  "sint_dbb597f2": {
-    "file": "sint_dbb597f2.wav",
-    "dur": 2.13,
-    "who": "sint",
-    "text": "Ho ho ho! Daar ben je dan, Lars."
-  },
-  "lars_f0ce0845": {
-    "file": "lars_f0ce0845.wav",
-    "dur": 2.66,
-    "who": "lars",
-    "text": "Huh? Sinterklaas? In mijn browser?"
-  }
+ "lars_f0ce0845": {
+  "file": "lars_f0ce0845.wav",
+  "dur": 2.77,
+  "who": "lars",
+  "text": "Huh? Sinterklaas? In mijn browser?"
+ },
+ "sint_0b1ba77f": {
+  "file": "sint_0b1ba77f.wav",
+  "dur": 4.41,
+  "who": "sint",
+  "text": "Dag Lars. Daar ben ik dan. Ben je braaf geweest dit jaar?"
+ },
+ "sint_97cc92b0": {
+  "file": "sint_97cc92b0.wav",
+  "dur": 5.88,
+  "who": "sint",
+  "text": "Dat heb ik in mijn grote boek gelezen. Je leest meer van het scherm dan van papier..."
+ },
+ "sint_33f23895": {
+  "file": "sint_33f23895.wav",
+  "dur": 4.82,
+  "who": "sint",
+  "text": "Ik lees ook dat je denkt dat je alles altijd beter weet."
+ },
+ "sint_632eb65d": {
+  "file": "sint_632eb65d.wav",
+  "dur": 8.35,
+  "who": "sint",
+  "text": "GTA, Fortnite, rappen, de opvoeding van Anouk... en dan ook nog fan van Ye!"
+ },
+ "sint_71635802": {
+  "file": "sint_71635802.wav",
+  "dur": 4.21,
+  "who": "sint",
+  "text": "Dat zullen we nog wel eens zien. Ik heb 5 opdrachten voor je."
+ },
+ "sint_35088468": {
+  "file": "sint_35088468.wav",
+  "dur": 5.01,
+  "who": "sint",
+  "text": "Haal je ze alle 5, dan geeft de Sint toe dat jij de beste bent."
+ },
+ "sint_6f0fd8ac": {
+  "file": "sint_6f0fd8ac.wav",
+  "dur": 3.63,
+  "who": "sint",
+  "text": "Kies vakje 1. Succes... je gaat het nodig hebben!"
+ },
+ "sint_1abb01cb": {
+  "file": "sint_1abb01cb.wav",
+  "dur": 3.92,
+  "who": "sint",
+  "text": "GTA ken jij als je broekzak? Bewijzen maar!"
+ },
+ "sint_02b14eec": {
+  "file": "sint_02b14eec.wav",
+  "dur": 5.26,
+  "who": "sint",
+  "text": "Rap battle! Jij en ik, allebei maken we een disrap."
+ },
+ "sint_7be54589": {
+  "file": "sint_7be54589.wav",
+  "dur": 1.92,
+  "who": "sint",
+  "text": "Piet snapt helemaal niks van jouw studie."
+ },
+ "sint_795fe8ce": {
+  "file": "sint_795fe8ce.wav",
+  "dur": 5.55,
+  "who": "sint",
+  "text": "Leg het hem uit, Lars... En laaaangzaaaaaam. Het is een Boomer Piet."
+ },
+ "sint_aa00e4a5": {
+  "file": "sint_aa00e4a5.wav",
+  "dur": 4.89,
+  "who": "sint",
+  "text": "Zoek het briefje. Het ligt ergens waar jij nooit kijkt..."
+ },
+ "sint_8bbff234": {
+  "file": "sint_8bbff234.wav",
+  "dur": 4.01,
+  "who": "sint",
+  "text": "Laatste onderdeel! Fortnite is jouw wereld. Bewijzen!"
+ },
+ "sint_89734e9c": {
+  "file": "sint_89734e9c.wav",
+  "dur": 3.17,
+  "who": "sint",
+  "text": "Ha! De Sint begint. Natuurlijk."
+ },
+ "sint_6ae2bdbc": {
+  "file": "sint_6ae2bdbc.wav",
+  "dur": 4.4,
+  "who": "sint",
+  "text": "Stil jij. Beatmaster Piet, drop die beat!"
+ },
+ "sint_6285a1e7": {
+  "file": "sint_6285a1e7.wav",
+  "dur": 3.37,
+  "who": "sint",
+  "text": "Boem. Jouw beurt, Lars. Als je durft."
+ },
+ "sint_b18ed1f8": {
+  "file": "sint_b18ed1f8.wav",
+  "dur": 3.22,
+  "who": "sint",
+  "text": "Piet: 'Ahhh... nee.'"
+ },
+ "sint_4417b92a": {
+  "file": "sint_4417b92a.wav",
+  "dur": 3.03,
+  "who": "sint",
+  "text": "Piet: 'Dus... pepernoten?'"
+ },
+ "sint_c709550f": {
+  "file": "sint_c709550f.wav",
+  "dur": 3.68,
+  "who": "sint",
+  "text": "Piet: 'Ik snap het! ...denk ik.'"
+ },
+ "sint_9e12dd49": {
+  "file": "sint_9e12dd49.wav",
+  "dur": 2.23,
+  "who": "sint",
+  "text": "Fout! Schaam je!"
+ },
+ "sint_f95c4169": {
+  "file": "sint_f95c4169.wav",
+  "dur": 3.56,
+  "who": "sint",
+  "text": "Nee! Zelfs Piet\nwist dit, en die\nzit in de schoorsteen."
+ },
+ "sint_2df4fd19": {
+  "file": "sint_2df4fd19.wav",
+  "dur": 3.75,
+  "who": "sint",
+  "text": "Au. Dat staat\nin het grote boek.\nMet rode inkt."
+ },
+ "sint_958c1bbc": {
+  "file": "sint_958c1bbc.wav",
+  "dur": 3.62,
+  "who": "sint",
+  "text": "Fout! Nog één zo\nen je gaat\nin de zak."
+ },
+ "sint_2b5ac799": {
+  "file": "sint_2b5ac799.wav",
+  "dur": 2.92,
+  "who": "sint",
+  "text": "Nee nee nee! Zoek beter, Piet ziet alles!"
+ },
+ "sint_9bbbbdd0": {
+  "file": "sint_9bbbbdd0.wav",
+  "dur": 3.4,
+  "who": "sint",
+  "text": "Niet slecht! Maar ik doe dit al 500 jaar!"
+ },
+ "sint_6c377ab6": {
+  "file": "sint_6c377ab6.wav",
+  "dur": 3.52,
+  "who": "sint",
+  "text": "Oké, niet slecht... maar mijn flow is beter."
+ },
+ "sint_b3611b1b": {
+  "file": "sint_b3611b1b.wav",
+  "dur": 3.21,
+  "who": "sint",
+  "text": "Wonder boven wonder... Piet snapt het!"
+ },
+ "sint_38a5730f": {
+  "file": "sint_38a5730f.wav",
+  "dur": 3.03,
+  "who": "sint",
+  "text": "Gevonden! Je hebt ogen als een Zwarte Piet!"
+ },
+ "sint_3a0527b5": {
+  "file": "sint_3a0527b5.wav",
+  "dur": 3.79,
+  "who": "sint",
+  "text": "Victory Royale! Zelfs de Sint is onder de indruk..."
+ },
+ "sint_702036a1": {
+  "file": "sint_702036a1.wav",
+  "dur": 4.32,
+  "who": "sint",
+  "text": "Lars wint! De Sint geeft toe... jij bent de beste!"
+ },
+ "lars_c5e2acde": {
+  "file": "lars_c5e2acde.wav",
+  "dur": 2.59,
+  "who": "lars",
+  "text": "YESSSS!! Alle vakjes open! Bier halen!!"
+ },
+ "lars_48c19028": {
+  "file": "lars_48c19028.wav",
+  "dur": 2.06,
+  "who": "lars",
+  "text": "Haha! Makkelijk. Volgende level!"
+ },
+ "lars_049755a6": {
+  "file": "lars_049755a6.wav",
+  "dur": 2.09,
+  "who": "lars",
+  "text": "Wacht even... dat wist ik echt wel..."
+ },
+ "lars_f775a98d": {
+  "file": "lars_f775a98d.wav",
+  "dur": 2.27,
+  "who": "lars",
+  "text": "BAH! Sint!!"
+ },
+ "lars_fc63904e": {
+  "file": "lars_fc63904e.wav",
+  "dur": 0.87,
+  "who": "lars",
+  "text": "AU!"
+ },
+ "lars_5378b1f9": {
+  "file": "lars_5378b1f9.wav",
+  "dur": 0.69,
+  "who": "lars",
+  "text": "Mic drop."
+ },
+ "lars_06ff09e4": {
+  "file": "lars_06ff09e4.wav",
+  "dur": 2.11,
+  "who": "lars",
+  "text": "Dat is doorgestoken kaart!"
+ },
+ "lars_897d37a7": {
+  "file": "lars_897d37a7.wav",
+  "dur": 1.86,
+  "who": "lars",
+  "text": "Victory Royale incoming."
+ },
+ "lars_5425b359": {
+  "file": "lars_5425b359.wav",
+  "dur": 2.78,
+  "who": "lars",
+  "text": "Waar ik nooit kijk? Dat is overal."
+ },
+ "lars_fe6a14cc": {
+  "file": "lars_fe6a14cc.wav",
+  "dur": 4.16,
+  "who": "lars",
+  "text": "Technische Bedrijfskunde? Makkie... denk ik."
+ },
+ "lars_dcaf1196": {
+  "file": "lars_dcaf1196.wav",
+  "dur": 3.71,
+  "who": "lars",
+  "text": "Rappen? Oké... Ye, kijk en leer!"
+ },
+ "lars_f29901f8": {
+  "file": "lars_f29901f8.wav",
+  "dur": 3.7,
+  "who": "lars",
+  "text": "GTA 5? Dat is zo 2013!"
+ },
+ "lars_fa33f7d6": {
+  "file": "lars_fa33f7d6.wav",
+  "dur": 1.65,
+  "who": "lars",
+  "text": "Deal. Makkelijk."
+ },
+ "lars_0e469e01": {
+  "file": "lars_0e469e01.wav",
+  "dur": 2.48,
+  "who": "lars",
+  "text": "Ye is de GOAT, Sint."
+ }
 }
